@@ -1,0 +1,917 @@
+{
+ "dataset": "DeepSWE v1.1",
+ "count": 113,
+ "epoch": {
+  "url": "https://epoch.ai/benchmarks/deepswe/review",
+  "reviewed": "2026-09-07",
+  "verdict": "Flawed",
+  "flagged": 23,
+  "note": "Partial review: Epoch looked only for false negatives (correct work graded as a fail) and stopped at 23. The other 90 tasks were not cleared."
+ },
+ "tasks": [
+  {
+   "id": "abs-module-cache-flags",
+   "title": "Harden module loading, cache introspection, and script flags",
+   "repo": "abs-lang/abs",
+   "lang": "go",
+   "cat": "enhancement",
+   "epoch": null
+  },
+  {
+   "id": "abs-stepped-slices",
+   "title": "Add stepped slices for arrays and strings",
+   "repo": "abs-lang/abs",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "actionlint-action-pinning-lint",
+   "title": "Add action pinning linting for actions and reusable workflows",
+   "repo": "rhysd/actionlint",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": "Verifier deletes a test file whose helper other test files still call, so compilation fails"
+  },
+  {
+   "id": "adaptix-name-mapping-aliases",
+   "title": "Add input key aliases to name mapping",
+   "repo": "reagento/adaptix",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "aiomonitor-task-snapshots-diff",
+   "title": "Add task snapshots, inspection, and diffing to aiomonitor",
+   "repo": "aio-libs/aiomonitor",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "anko-default-function-arguments",
+   "title": "Add default arguments to Anko function parameters",
+   "repo": "mattn/anko",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "anko-typed-variable-bindings",
+   "title": "Add typed variable bindings to Anko",
+   "repo": "mattn/anko",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": "Model test file and hidden test define the same test name"
+  },
+  {
+   "id": "arcane-drift-detection-baselines",
+   "title": "Add drift detection and compliance baselines",
+   "repo": "getarcaneapp/arcane",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "arktype-json-schema-refs-dependencies",
+   "title": "Add JSON Schema refs and dependency keywords",
+   "repo": "arktypeio/arktype",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "awilix-async-container-initialization",
+   "title": "Add dependency-aware async initialization to the container",
+   "repo": "jeffijoe/awilix",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "bandit-incremental-cache-control",
+   "title": "Add incremental cache controls to Bandit",
+   "repo": "PyCQA/bandit",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "bandit-interprocedural-taint-checks",
+   "title": "Add interprocedural taint checks for Bandit injection sinks",
+   "repo": "PyCQA/bandit",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "bandit-structured-nosec-directives",
+   "title": "Add structured nosec directives for regions and next line",
+   "repo": "PyCQA/bandit",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "boa-hierarchical-evaluation-cancellation",
+   "title": "Add hierarchical evaluation cancellation to Boa",
+   "repo": "boa-dev/boa",
+   "lang": "rust",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "cattrs-partial-structuring-recovery",
+   "title": "Add partial structuring with error recovery to cattrs",
+   "repo": "python-attrs/cattrs",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "clack-async-autocomplete-options",
+   "title": "Add async autocomplete options and fetch lifecycle handling",
+   "repo": "bombshell-dev/clack",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "claude-code-by-agents-recursive-delegation",
+   "title": "Implement recursive agent delegation through delegate_task tool calls",
+   "repo": "baryhuang/claude-code-by-agents",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "cliffy-config-file-parsing",
+   "title": "Add config file parsing to Cliffy commands",
+   "repo": "c4spar/cliffy",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "csstree-shorthand-expansion-compression",
+   "title": "Add shorthand expansion and compression to the lexer",
+   "repo": "csstree/csstree",
+   "lang": "javascript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "dasel-html-document-format",
+   "title": "Add HTML document format handling to Dasel",
+   "repo": "TomWright/dasel",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "dateutil-rfc5545-timezone-interop",
+   "title": "Add RFC 5545 timezone interoperability to dateutil recurrence parsing",
+   "repo": "dateutil/dateutil",
+   "lang": "python",
+   "cat": "enhancement",
+   "epoch": null
+  },
+  {
+   "id": "drizzle-orm-window-function-builders",
+   "title": "Add typed window function builders with OVER clauses",
+   "repo": "drizzle-team/drizzle-orm",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "dynamodb-toolbox-conditional-attribute-requirements",
+   "title": "Add conditional required attributes to schemas",
+   "repo": "dynamodb-toolbox/dynamodb-toolbox",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "dynamodb-toolbox-lazy-recursive-schemas",
+   "title": "Add lazy recursive schemas with DTO and JSON Schema export",
+   "repo": "dynamodb-toolbox/dynamodb-toolbox",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "effect-sse-httpapi-streaming",
+   "title": "Add SSE streaming endpoints to HttpApi",
+   "repo": "Effect-TS/effect",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "eicrud-keyset-pagination-cursor",
+   "title": "Add keyset cursor pagination to `$find`",
+   "repo": "eicrud/eicrud",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": "Verifier runs Jest against stale generated .js without rebuilding"
+  },
+  {
+   "id": "etree-xml-diff-patch",
+   "title": "Add XML diff, patch, and merge operations to etree",
+   "repo": "beevik/etree",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": "Verifier deletes a test file whose helpers other test files still call"
+  },
+  {
+   "id": "expr-try-catch-errors",
+   "title": "Add try/catch error recovery to expr",
+   "repo": "expr-lang/expr",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "fastapi-deprecation-response-headers",
+   "title": "Add deprecation, sunset, and successor headers to FastAPI routes",
+   "repo": "fastapi/fastapi",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "fastapi-implicit-head-options",
+   "title": "Add implicit HEAD and automatic OPTIONS responses to FastAPI routes",
+   "repo": "fastapi/fastapi",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "fd-deterministic-multi-key-sorting",
+   "title": "Add deterministic multi-key sorting to fd",
+   "repo": "sharkdp/fd",
+   "lang": "rust",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "geo-shapeindex-serialization",
+   "title": "Add ShapeIndex encoding and decoding",
+   "repo": "golang/geo",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": "Model and hidden tests define the same helper"
+  },
+  {
+   "id": "go-critic-doc-link-checker",
+   "title": "Add a checker for broken doc comment links",
+   "repo": "go-critic/go-critic",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": "Hidden patch changes a test helper, which breaks surviving fixtures"
+  },
+  {
+   "id": "go-genai-streamed-function-args",
+   "title": "Expose accumulated streamed function-call args in SDK surfaces",
+   "repo": "googleapis/go-genai",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "go-git-worktree-merge-conflicts",
+   "title": "Add worktree merge conflict handling",
+   "repo": "go-git/go-git",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "goreleaser-retry-publish-auditing",
+   "title": "Add retry-aware publishing audit logs",
+   "repo": "goreleaser/goreleaser",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "gql-incremental-graphql-delivery",
+   "title": "Add GraphQL incremental delivery with @defer and @stream",
+   "repo": "graphql-python/gql",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "happy-dom-abort-pending-body-reads",
+   "title": "Abort pending body reads on shutdown",
+   "repo": "capricorn86/happy-dom",
+   "lang": "typescript",
+   "cat": "bugfix",
+   "epoch": null
+  },
+  {
+   "id": "happy-dom-deterministic-intersectionobserver",
+   "title": "Implement a deterministic IntersectionObserver in Happy DOM",
+   "repo": "capricorn86/happy-dom",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "helm-array-merge-strategies",
+   "title": "Add configurable array merge strategies to Helm value coalescing",
+   "repo": "helm/helm",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "helm-unified-manifest-stream",
+   "title": "Add unified manifest stream output across Helm commands",
+   "repo": "helm/helm",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "httpx-deterministic-cookie-store",
+   "title": "Add a deterministic CookieStore with modern Set-Cookie parsing",
+   "repo": "encode/httpx",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "httpx-multipart-response-parsing",
+   "title": "Add multipart response parsing to HTTPX",
+   "repo": "encode/httpx",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "httpx-streaming-json-iteration",
+   "title": "Add streaming JSON iteration to HTTPX responses",
+   "repo": "encode/httpx",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "igel-persist-feature-schema",
+   "title": "Persist the fitted feature schema across evaluate, predict, serve, and export",
+   "repo": "nidhaloff/igel",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "ink-grid-box-layout",
+   "title": "Add CSS Grid layout to the Box component",
+   "repo": "vadimdemedes/ink",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": "Spec doesn't name the placement algorithm; hidden tests require one the models don't pick"
+  },
+  {
+   "id": "ipython-session-bundle-replay",
+   "title": "Add session bundle recording and replay to IPython",
+   "repo": "ipython/ipython",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "katex-multicolumn-array-spans",
+   "title": "Add `\\multicolumn` column spans to array-like environments",
+   "repo": "KaTeX/KaTeX",
+   "lang": "javascript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "kcp-go-multiplexed-kcp-streams",
+   "title": "Add multiplexed ordered streams over KCP",
+   "repo": "xtaci/kcp-go",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": "Verifier deletes a test file whose helpers other test files still call"
+  },
+  {
+   "id": "kea-atomic-signal-selectors",
+   "title": "Add atomic signal selectors to Kea",
+   "repo": "keajs/kea",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "kgateway-consistent-hash-policy",
+   "title": "Add consistent hash policy support to TrafficPolicy",
+   "repo": "kgateway-dev/kgateway",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "kombu-single-active-consumer-priority",
+   "title": "Add single-active-consumer priority and cancel tracking to virtual transports",
+   "repo": "celery/kombu",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "kombu-virtual-queue-dead-lettering",
+   "title": "Add dead-lettering, TTL, and overflow handling to virtual queues",
+   "repo": "celery/kombu",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "koota-composite-trait-aspects",
+   "title": "Add composite trait aspects to Koota",
+   "repo": "pmndrs/koota",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "koota-deferred-mutation-buffer",
+   "title": "Add a deferred mutation buffer to batch entity changes",
+   "repo": "pmndrs/koota",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "koota-entity-snapshot-rollback",
+   "title": "Add entity snapshot and rollback APIs to Koota",
+   "repo": "pmndrs/koota",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "koota-pair-relation-tracking",
+   "title": "Add pair-level relation tracking modifiers",
+   "repo": "pmndrs/koota",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "koota-query-predicates",
+   "title": "Add value-based query predicates to Koota",
+   "repo": "pmndrs/koota",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "kysely-window-grouping-helpers",
+   "title": "Add grouping-set and window-frame SQL helpers",
+   "repo": "kysely-org/kysely",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "langchain-request-coalescing",
+   "title": "Add request coalescing to `Runnable`",
+   "repo": "langchain-ai/langchain",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "mashumaro-flattened-dataclass-fields",
+   "title": "Add flattened dataclass fields to Mashumaro field options",
+   "repo": "Fatal1ty/mashumaro",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "meriyah-explicit-resource-declarations",
+   "title": "Add explicit resource management declarations to the parser",
+   "repo": "meriyah/meriyah",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "mnamer-daemon-watch-lifecycle",
+   "title": "Validate daemon watch, status, and log lifecycle",
+   "repo": "jkwill87/mnamer",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "mobly-grouped-test-barriers",
+   "title": "Add grouped test phases with synchronized barriers",
+   "repo": "google/mobly",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "narwhals-rolling-window-suite",
+   "title": "Add rolling min, max, median, and quantile methods",
+   "repo": "narwhals-dev/narwhals",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "numba-stencil-boundary-modes",
+   "title": "Add boundary modes to `@stencil`",
+   "repo": "numba/numba",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "obsidian-linter-auto-table-of-contents",
+   "title": "Add automatic table of contents generation for Obsidian linter",
+   "repo": "platers/obsidian-linter",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": "Test IDs depend on a rule name the instructions don't fix"
+  },
+  {
+   "id": "obsidian-linter-link-format-conversion",
+   "title": "Add link format conversion between wiki and markdown syntax",
+   "repo": "platers/obsidian-linter",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "obsidian-linter-scoped-ignore-markers",
+   "title": "Add scoped per-rule ignore markers to Obsidian Linter",
+   "repo": "platers/obsidian-linter",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "ofetch-per-origin-circuit-breaker",
+   "title": "Add a per-origin circuit breaker to ofetch",
+   "repo": "unjs/ofetch",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "onedump-dump-encryption-pipeline",
+   "title": "Add transparent encryption to dump uploads",
+   "repo": "liweiyi88/onedump",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": "Model and hidden tests define the same package-level test functions"
+  },
+  {
+   "id": "opa-rego-rule-profiling",
+   "title": "Add rule evaluation profiling to Rego",
+   "repo": "open-policy-agent/opa",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "opa-template-string-reconstruction",
+   "title": "Reconstruct template strings in partial evaluation output",
+   "repo": "open-policy-agent/opa",
+   "lang": "go",
+   "cat": "bugfix",
+   "epoch": "Duplicate test name between model and hidden tests"
+  },
+  {
+   "id": "optique-conditional-option-dependencies",
+   "title": "Add conditional option dependencies to Optique",
+   "repo": "dahlia/optique",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "oxvg-structural-selector-preservation",
+   "title": "Preserve structure needed by stylesheet selectors",
+   "repo": "noahbald/oxvg",
+   "lang": "rust",
+   "cat": "enhancement",
+   "epoch": null
+  },
+  {
+   "id": "participle-grammar-conflict-analysis",
+   "title": "Add build-time grammar conflict analysis to participle",
+   "repo": "alecthomas/participle",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": "Duplicate test names between model and hidden tests"
+  },
+  {
+   "id": "pebble-durability-wait-apis",
+   "title": "Add durability callbacks and wait APIs for sync writes",
+   "repo": "cockroachdb/pebble",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "pest-character-class-coalescing",
+   "title": "Coalesce qualifying choices into character classes",
+   "repo": "pest-parser/pest",
+   "lang": "rust",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "prometheus-transactional-reload-status",
+   "title": "Add transactional reload status and rollback tracking to Prometheus",
+   "repo": "prometheus/prometheus",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": "Two different helpers with the same package-level name"
+  },
+  {
+   "id": "prometheus-typed-label-sorting",
+   "title": "Fix PromQL label sorting across typed and untyped values",
+   "repo": "prometheus/prometheus",
+   "lang": "go",
+   "cat": "bugfix",
+   "epoch": null
+  },
+  {
+   "id": "psd-tools-blend-range-api",
+   "title": "Add typed blend range access and blend-if compositing",
+   "repo": "psd-tools/psd-tools",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "pwntools-tube-multiplexing",
+   "title": "Add tube multiplexing to pwntools",
+   "repo": "Gallopsled/pwntools",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "python-statemachine-state-data-scoping",
+   "title": "Add scoped state data to state machine callbacks and history",
+   "repo": "fgmacedo/python-statemachine",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "query-persist-restored-query-state",
+   "title": "Preserve restored query state in persisted snapshots",
+   "repo": "TanStack/query",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "quill-shared-toolbar-focus",
+   "title": "Reuse one toolbar across multiple Quill editors",
+   "repo": "slab/quill",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "returns-validated-error-accumulation",
+   "title": "Add an error-accumulating Validated container",
+   "repo": "dry-python/returns",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": "Hidden patch adds a package __init__ that breaks pytest collection"
+  },
+  {
+   "id": "scc-bounded-memory-spilling",
+   "title": "Add bounded-memory spilling to SCC aggregation",
+   "repo": "boyter/scc",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "scriggo-method-declarations",
+   "title": "Add method declarations and interface dispatch to Scriggo",
+   "repo": "open2b/scriggo",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "skrub-duration-encoding",
+   "title": "Add duration encoding to TableVectorizer",
+   "repo": "skrub-data/skrub",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": "Adding a parameter shifts pytest's positional IDs, so the grader sees tests as missing"
+  },
+  {
+   "id": "sql-formatter-bigquery-pipe-formatting",
+   "title": "Format BigQuery pipe syntax queries correctly",
+   "repo": "sql-formatter-org/sql-formatter",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "sqlfmt-create-table-ddl-formatting",
+   "title": "Format CREATE TABLE DDL and add DDL parsing helpers",
+   "repo": "tconbeer/sqlfmt",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": "Output meets the stated spec but hidden fixtures want different spacing"
+  },
+  {
+   "id": "sqlite-utils-safe-import-checkpoints",
+   "title": "Add safe import checkpoints and invariant validation",
+   "repo": "simonw/sqlite-utils",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "superjson-error-stack-serialization",
+   "title": "Add error stack serialization to SuperJSON",
+   "repo": "flightcontrolhq/superjson",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "task-task-graph-export",
+   "title": "Add task graph export with JSON, DOT, and text output",
+   "repo": "go-task/task",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": "Duplicate test names, or a removed helper still used by another test file"
+  },
+  {
+   "id": "tengo-callable-instance-isolation",
+   "title": "Fix isolated Go-side calls for Tengo callables and closures",
+   "repo": "d5/tengo",
+   "lang": "go",
+   "cat": "bugfix",
+   "epoch": null
+  },
+  {
+   "id": "tengo-destructuring-bindings",
+   "title": "Add destructuring bindings to Tengo",
+   "repo": "d5/tengo",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": "Duplicate test helpers between model and hidden tests"
+  },
+  {
+   "id": "termenv-preserve-ansi-resets",
+   "title": "Preserve ANSI resets during truncation and styling",
+   "repo": "muesli/termenv",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "testem-bail-on-test-failure",
+   "title": "Add bail-on-test-failure handling to Testem",
+   "repo": "testem/testem",
+   "lang": "javascript",
+   "cat": "feature_request",
+   "epoch": "Hidden test requires a word in the warning that the instructions never state"
+  },
+  {
+   "id": "testem-per-launcher-reports",
+   "title": "Partition report files by launcher and expand report templates",
+   "repo": "testem/testem",
+   "lang": "javascript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "textual-kitty-key-phases",
+   "title": "Complete Kitty keyboard phases and stable fallback key metadata",
+   "repo": "Textualize/textual",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "textual-richlog-follow-state",
+   "title": "Restore RichLog follow-state parity and expand reflow behavior",
+   "repo": "Textualize/textual",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "tomlkit-toml-table-converters",
+   "title": "Add bidirectional TOML table converters",
+   "repo": "python-poetry/tomlkit",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "true-myth-iterable-collection-combinators",
+   "title": "Add iterable collection combinators to true-myth",
+   "repo": "true-myth/true-myth",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "ts-pattern-match-each",
+   "title": "Add `matchEach` to ts-pattern",
+   "repo": "gvergnaud/ts-pattern",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "updo-policy-alerting",
+   "title": "Add policy-based alerting for failures, latency, and SSL expiry",
+   "repo": "Owloops/updo",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": "Duplicate package-level test names; verifier reports them as missing"
+  },
+  {
+   "id": "valibot-recursive-schema-composition",
+   "title": "Add recursive schema composition to Valibot",
+   "repo": "open-circle/valibot",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "vitest-duration-sharding",
+   "title": "Add duration-aware sharding to Vitest",
+   "repo": "vitest-dev/vitest",
+   "lang": "typescript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "vulture-persistent-analysis-cache",
+   "title": "Add a persistent analysis cache to Vulture",
+   "repo": "jendrikseipp/vulture",
+   "lang": "python",
+   "cat": "feature_request",
+   "epoch": "Requested settings change auto-generated pytest IDs, so tests look missing"
+  },
+  {
+   "id": "wasmi-trap-coredumps",
+   "title": "Add trap coredump generation to wasmi",
+   "repo": "wasmi-labs/wasmi",
+   "lang": "rust",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "wazero-multi-module-snapshots",
+   "title": "Add multi-module memory snapshots to wazero",
+   "repo": "wazero/wazero",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "yaegi-go-embed-directives",
+   "title": "Add go:embed directive support for interpreted packages",
+   "repo": "traefik/yaegi",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": "Duplicate test names between model and hidden tests"
+  },
+  {
+   "id": "yjs-map-conflict-detection",
+   "title": "Add deterministic map conflict detection to Y.Map writes",
+   "repo": "yjs/yjs",
+   "lang": "javascript",
+   "cat": "feature_request",
+   "epoch": null
+  },
+  {
+   "id": "ytt-jsonpath-query-api",
+   "title": "Add JSONPath query APIs to orderedmap and Starlark modules",
+   "repo": "carvel-dev/ytt",
+   "lang": "go",
+   "cat": "feature_request",
+   "epoch": "Duplicate variable and test name across files"
+  }
+ ]
+}
