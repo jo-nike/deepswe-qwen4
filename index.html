@@ -257,6 +257,8 @@ details.more summary { cursor: pointer; font: 600 14px var(--sans); color: var(-
     <div class="prose">
       <h3>How it runs</h3>
       <ul>
+        <li id="basalt-build"><b>Server:</b> Basalt built from an unreleased main commit, <a href="https://github.com/jesdga95/basalt/commit/60e7b91310d5b22a0517015651438d84e0ff15a0"><code>60e7b913</code></a> (committed 2026-12-04). <code>git describe</code> gives <code>v0.6.2-516-g60e7b913</code>, so it's 516 commits past v0.6.2, even though <code>--version</code> still prints 0.6.2. Qwen4 support landed in <a href="https://github.com/jesdga95/basalt/pull/1263">PR #1263</a> and needs 0.7.0, so main is the only option until 0.7.0 is tagged.</li>
+        <li><b>Model pack:</b> the maintainer's <a href="https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt"><code>jesdga/Qwen4-35B-A3B-Basalt</code></a> recipe applied to the <a href="https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored">OpenUncensored/Qwen4-35B-A3B-Uncensored</a> BF16 weights: NVFP4 experts, with MTP and DFlash 2 drafters for speculative decoding.</li>
         <li>113 tasks across 91 repos in TypeScript, Go, Python, JavaScript and Rust, driven by Pier 0.3.1 and mini-swe-agent 2.4.6.</li>
         <li>Each task gets an agent container and a separate grading container, each capped at 2 CPUs and 8 GB. The agent has 3 hours and a 256K context.</li>
         <li>Sampling: temperature 1.0, top_p 0.95, top_k 20, reasoning effort high.</li>
@@ -739,11 +741,23 @@ function renderFlags() {
   for (const t of TASKS.tasks.filter((t) => t.epoch)) ul.append(el("li", {}, el("a", { href: TASK_URL(t.id), text: t.id }), el("small", { text: t.epoch })));
 }
 
+/* ---------- build line: follows data.json if the server's build changes for a later job ---------- */
+function renderBuild() {
+  const c = DATA.basalt_commit;
+  if (!c || c.startsWith("60e7b913")) return;
+  const li = $("basalt-build");
+  li.replaceChildren(el("b", { text: "Server:" }), " Basalt at commit ",
+    el("a", { href: "https://github.com/jesdga95/basalt/commit/" + encodeURIComponent(c) }, el("code", { text: c.slice(0, 8) })),
+    " (" + [DATA.basalt_describe, DATA.basalt_commit_date && "committed " + DATA.basalt_commit_date].filter(Boolean).join(", ") + ") as of the latest snapshot. Earlier jobs ran on main commit ",
+    el("a", { href: "https://github.com/jesdga95/basalt/commit/60e7b91310d5b22a0517015651438d84e0ff15a0" }, el("code", { text: "60e7b913" })),
+    " (v0.6.2-516-g60e7b913).");
+}
+
 /* ---------- boot ---------- */
 function renderAll() {
   if (!TASKS || !DATA) return;
   const D = derive();
-  renderHeader(D); renderScore(D); renderStrip(D); renderRunning(D); renderAgg(D); renderLB(D); renderTP(); renderFilters(D); renderTable(D);
+  renderHeader(D); renderScore(D); renderStrip(D); renderRunning(D); renderAgg(D); renderLB(D); renderTP(); renderFilters(D); renderTable(D); renderBuild();
 }
 async function loadData() {
   try {

@@ -1,13 +1,13 @@
 # Qwen4-35B-A3B on DeepSWE v1.1, live
 
-A live results page for a DeepSWE v1.1 run of `Qwen4-35B-A3B OpenUncensored NVFP4` (an abliterated Qwen4-35B-A3B, NVFP4 quant, served by Basalt on one RTX 5080 with 192 GB of RAM), set against Qwen's published 61.8% for Qwen4-35B-A3B. The harness is Pier 0.3.1 with mini-swe-agent 2.4.6, all 113 tasks, one attempt each.
+A live results page for a DeepSWE v1.1 run of `Qwen4-35B-A3B OpenUncensored NVFP4` (an abliterated Qwen4-35B-A3B, NVFP4 quant, served by Basalt on one RTX 5080 with 192 GB of RAM), set against Qwen's published 61.8% for Qwen4-35B-A3B. The server is Basalt built from unreleased main commit [`60e7b913`](https://github.com/jesdga95/basalt/commit/60e7b91310d5b22a0517015651438d84e0ff15a0) (`v0.6.2-516-g60e7b913`), since Qwen4 support needs 0.7.0; the pack is the maintainer's `jesdga/Qwen4-35B-A3B-Basalt` recipe on the OpenUncensored BF16 weights. The harness is Pier 0.3.1 with mini-swe-agent 2.4.6, all 113 tasks, one attempt each.
 
 Live page: https://jo-nike.github.io/deepswe-qwen4/
 
 ## Files
 
 - `index.html` is the whole page: no build step, it fetches the three JSON files below and re-fetches `data.json` every 3 minutes.
-- `data.json` is the live snapshot: one row of aggregate stats per finished task (result, F2P/P2P counts, times, steps, token counts), the tasks running now, job progress, and the inference server's throughput and load over time.
+- `data.json` is the live snapshot: one row of aggregate stats per finished task (result, F2P/P2P counts, times, steps, token counts), the tasks running now, the Basalt commit serving the run (`basalt_commit`), job progress, and the inference server's throughput and load over time.
 - `tasks.json` holds the 113 task ids, titles, repos and languages from the benchmark's manifest, plus the 23 tasks Epoch AI's [review](https://epoch.ai/benchmarks/deepswe/review) flags as able to mark correct work as a fail.
 - `leaderboard.json` holds per-task leaderboard stats (trials, passes, median steps, per-model pass counts), read once from the public [task pages](https://deepswe.datacurve.ai/) by `scripts/fetch_leaderboard.py`, 4 seconds apart.
 

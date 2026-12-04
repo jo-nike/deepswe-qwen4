@@ -144,6 +144,18 @@ def sampler(since):
             "rows": series}, live
 
 
+def basalt_build():
+    """Commit of the Basalt checkout the running server was started from (its working directory). No paths leave."""
+    try:
+        pid = open("basalt-deepswe.pid").read().strip()
+        cwd = os.readlink(f"/proc/{pid}/cwd")
+        g = lambda *a: subprocess.run(["git", "-C", cwd, *a], capture_output=True, text=True, timeout=20).stdout.strip() or None
+        return {"basalt_commit": g("rev-parse", "HEAD"), "basalt_describe": g("describe", "--tags"),
+                "basalt_commit_date": g("log", "-1", "--format=%cs")}
+    except Exception:
+        return {"basalt_commit": None, "basalt_describe": None, "basalt_commit_date": None}
+
+
 def main():
     try:
         jobs = [l.strip() for l in open("publish-jobs.txt") if l.strip() and not l.startswith("#")]
@@ -166,6 +178,7 @@ def main():
     series, live = sampler(min(starts) - 300 if starts else 0)
     print(json.dumps({
         "generated": round(time.time()),
+        **basalt_build(),
         "jobs": infos,
         "results": results,
         "running": [r for j in jobs for r in running_trials(j)],
