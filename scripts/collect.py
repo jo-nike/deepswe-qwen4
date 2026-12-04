@@ -36,7 +36,7 @@ def job_info(name):
         "name": name,
         "started": epoch(r.get("started_at"), naive_is_local=True),
         "finished": epoch(r.get("finished_at"), naive_is_local=True),
-        "updated": epoch(r.get("updated_at")),
+        "updated": epoch(r.get("updated_at"), naive_is_local=True),
         "total": r.get("n_total_trials"),
         "completed": st.get("n_completed_trials"),
         "errored": st.get("n_errored_trials"),

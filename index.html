@@ -247,7 +247,8 @@ tr.detail li { overflow-wrap: anywhere; }
 
 <section class="wrap" aria-labelledby="h-tbl">
   <h2 id="h-tbl">Every finished task</h2>
-  <p class="sub">Click a column to sort. Task names link to the official task page. Hover a column title for what it means.</p>
+  <p class="sub">Click a column to sort. Task names link to the official task page. Hover a column title for what it means. A task run in more than one job gets one row per job.</p>
+  <p class="sub" id="repeats" hidden></p>
   <div class="filters" id="filters"></div>
   <div class="sheet scroll"><table class="ledger big-table" id="tbl"></table></div>
 </section>
@@ -289,7 +290,8 @@ tr.detail li { overflow-wrap: anywhere; }
         <li>Each task gets an agent container and a separate grading container, each capped at 2 CPUs and 8 GB. The agent has 3 hours and a 256K context.</li>
         <li>Sampling: temperature 1.0, top_p 0.95, top_k 20, reasoning effort high.</li>
         <li>Grading applies the agent's patch in a clean container and runs held-out tests. <b>F2P</b> (fail-to-pass) tests check the new behaviour; <b>P2P</b> (pass-to-pass) tests check nothing else broke. A task passes only if every F2P and every P2P test passes.</li>
-        <li>Order: a 5-task pilot, then a check with 3 tasks running at once, then the full 113. The headline score comes from the full run once it starts. Until then it shows whatever has finished, clearly marked.</li>
+        <li>Order: a 5-task pilot, then a concurrency check (3 of the pilot tasks again, 3 at a time), then the full 113 as the job <code>full</code>. The headline score comes from <code>full</code> alone once it starts; until then it shows the first result per task, clearly marked. The repeated pilot tasks are a second sample on the same task, useful for seeing run-to-run variance, and never feed a score.</li>
+        <li>Later, the tasks that fail get a second attempt with Claude Code as the harness, as its own job. That allows a best-of-two-harnesses score next to the single-harness one, which is how Qwen reported Flash-Next. The headline here stays the mini-swe-agent score; the best-of-two number will sit beside it, labelled, once that job has run.</li>
       </ul>
       <h3>Something I noticed</h3>
       <p>Qwen4's thinking is adaptive. On simple exploratory steps (listing files, reading a function) it skips thinking entirely at any reasoning effort, and the stock pack does the same, so it isn't the abliteration. Once it's into real work it thinks on roughly 60% of steps. The "steps with thinking" column tracks this per task.</p>
@@ -348,6 +350,8 @@ const TIER_CLS = { "pass": "pass", "near miss": "near", "partial": "partial", "f
 const outcome = (r) => r.tier && TIER_CLS[r.tier] ? TIER_CLS[r.tier] : (r.reward === 1 ? "pass" : r.reward == null ? "ng" : "fail");
 const OUT_LABEL = { pass: "Passed", near: "Near miss", partial: "Partial", fail: "Failed", ng: "Not graded" };
 const TIER_ORDER = ["pass", "near", "partial", "fail", "ng"];
+const JOB_LABEL = { pilot: "pilot", conc: "concurrency check (repeat of 3 pilot tasks)", full: "full run" };
+const jobLabel = (name) => JOB_LABEL[name] || name;
 
 /* tooltip */
 const tip = $("tip");
@@ -366,18 +370,26 @@ const kv = (k, v) => el("div", { cls: "row" }, el("b", { text: v }), el("span", 
 /* ---------- derived ---------- */
 function derive() {
   const tmap = new Map(TASKS.tasks.map((t) => [t.id, t]));
-  const jobs = DATA.jobs || [];
-  const scoring = [...jobs].reverse().find((j) => (j.total || 0) >= 100) || null;
+  // jobs in the order they started (list order breaks ties and covers jobs that haven't started)
+  const jobs = (DATA.jobs || []).map((j, i) => ({ ...j, i })).sort((a, b) => (a.started ?? Infinity) - (b.started ?? Infinity) || a.i - b.i);
+  // the score comes from the single-harness full run only: job "full", or failing that the first job covering 100+ tasks.
+  // Later jobs (the Claude Code rerun of failed tasks) never feed it.
+  const scoring = jobs.find((j) => j.name === "full") || jobs.find((j) => (j.total || 0) >= 100) || null;
   const order = new Map(jobs.map((j, i) => [j.name, i]));
   const results = (DATA.results || []).map((r) => ({ ...r, meta: tmap.get(r.task) || { id: r.task, title: r.task, repo: "", lang: "", epoch: null }, out: outcome(r) }));
   let scored;
   if (scoring) scored = results.filter((r) => r.job === scoring.name);
-  else { // latest result per task across all listed jobs
+  else { // one result per task: the first job that ran it, so repeats (the concurrency check) never mix in
     const m = new Map();
-    for (const r of results) { const p = m.get(r.task); if (!p || order.get(r.job) >= order.get(p.job)) m.set(r.task, r); }
+    for (const r of results) { const p = m.get(r.task); if (!p || (order.get(r.job) ?? 1e9) < (order.get(p.job) ?? 1e9)) m.set(r.task, r); }
     scored = [...m.values()];
   }
-  return { tmap, jobs, scoring, results, scored };
+  // tasks with more than one finished result, for the run-to-run note
+  const byTask = new Map();
+  for (const r of results) (byTask.get(r.task) || byTask.set(r.task, []).get(r.task)).push(r);
+  const repeats = [...byTask.entries()].filter(([, rs]) => rs.length > 1)
+    .map(([task, rs]) => [task, rs.slice().sort((a, b) => (order.get(a.job) ?? 1e9) - (order.get(b.job) ?? 1e9))]);
+  return { tmap, jobs, scoring, results, scored, repeats };
 }
 
 /* ---------- header + score ---------- */
@@ -485,9 +497,9 @@ function renderRunning(D) {
   const jobs = D.jobs.map((j) => {
     const done = (j.completed || 0) + (j.errored || 0);
     const st = j.finished ? "finished" : (j.total ? done + " of " + j.total + " done" : "starting");
-    return j.name + " (" + st + (j.concurrency > 1 ? ", " + j.concurrency + " at a time" : "") + ")";
+    return jobLabel(j.name) + ": " + st + (j.concurrency > 1 ? ", " + j.concurrency + " at a time" : "");
   });
-  jl.textContent = jobs.length ? "Jobs so far: " + jobs.join("; ") + "." : "No jobs yet.";
+  jl.textContent = jobs.length ? "Jobs so far, in order: " + jobs.join("; ") + "." : "No jobs yet.";
   const tb = $("running"); tb.replaceChildren();
   const rows = DATA.running || [];
   if (!rows.length) { tb.append(el("caption", { cls: "empty", style: "text-align:left", text: "Nothing running at the moment." })); return; }
@@ -497,7 +509,7 @@ function renderRunning(D) {
   for (const r of rows) {
     const t = D.tmap.get(r.task);
     body.append(el("tr", {},
-      el("td", { text: r.job }),
+      el("td", { text: r.job, title: jobLabel(r.job) }),
       el("td", {}, el("a", { href: TASK_URL(r.task), text: r.task }), t && t.epoch ? el("span", { cls: "flagmark", title: "Flagged by Epoch AI" }) : null),
       el("td", { text: r.phase }),
       el("td", { text: hm(r.started) }),
@@ -737,8 +749,15 @@ function renderFilters(D) {
     f.append(g);
   };
   group("Job", "job", [["all", "All"], ...D.jobs.map((j) => [j.name, j.name])]);
+  f.querySelectorAll('[aria-label="Job"] .chip').forEach((b, i) => { if (i) b.title = jobLabel(D.jobs[i - 1].name); });
   group("Language", "lang", [["all", "All"], ...[...new Set(TASKS.tasks.map((t) => t.lang))].sort().map((l) => [l, LANG[l] || l])]);
   group("Tier", "result", [["all", "All"], ...TIER_ORDER.map((t) => [t, OUT_LABEL[t]]), ["flag", "Epoch-flagged"]]);
+}
+function renderRepeats(D) {
+  const p = $("repeats");
+  p.hidden = !D.repeats.length; if (!D.repeats.length) return;
+  p.textContent = "Repeats: " + D.repeats.map(([task, rs]) => task + " (" + rs.map((r) => r.job + " " + OUT_LABEL[r.out].toLowerCase() + (r.f2p_total != null && r.out !== "pass" ? " " + r.f2p_passed + "/" + r.f2p_total : "")).join(", ") + ")").join("; ") +
+    ". A second run of the same task is a sample of run-to-run variance at temperature 1.0. Only the first result per task counts in the strip, the averages and the score; the full run's score uses the full run alone.";
 }
 function renderTable(D) {
   const tbl = $("tbl"); tbl.replaceChildren();
@@ -811,7 +830,7 @@ function renderBuild() {
 function renderAll() {
   if (!TASKS || !DATA) return;
   const D = derive();
-  renderHeader(D); renderScore(D); renderStrip(D); renderRunning(D); renderAgg(D); renderLB(D); renderTP(); renderFilters(D); renderTable(D); renderBuild();
+  renderHeader(D); renderScore(D); renderStrip(D); renderRunning(D); renderAgg(D); renderLB(D); renderTP(); renderFilters(D); renderTable(D); renderRepeats(D); renderBuild();
 }
 async function loadData() {
   try {
