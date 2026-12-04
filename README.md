@@ -7,7 +7,7 @@ Live page: https://jo-nike.github.io/deepswe-qwen4/
 ## Files
 
 - `index.html` is the whole page: no build step, it fetches the three JSON files below and re-fetches `data.json` every 3 minutes.
-- `data.json` is the live snapshot: one row of aggregate stats per finished task (result, F2P/P2P counts, times, steps, token counts), the tasks running now, the Basalt commit serving the run (`basalt_commit`), job progress, and the inference server's throughput and load over time.
+- `data.json` is the live snapshot: one row of aggregate stats per finished task (result, tier, F2P/P2P counts, up to 20 failing test ids, times, steps, token counts), the tasks running now, the Basalt commit serving the run (`basalt_commit`), job progress, and the inference server's throughput and load over time.
 - `tasks.json` holds the 113 task ids, titles, repos and languages from the benchmark's manifest, plus the 23 tasks Epoch AI's [review](https://epoch.ai/benchmarks/deepswe/review) flags as able to mark correct work as a fail.
 - `leaderboard.json` holds per-task leaderboard stats (trials, passes, median steps, per-model pass counts), read once from the public [task pages](https://deepswe.datacurve.ai/) by `scripts/fetch_leaderboard.py`, 4 seconds apart.
 

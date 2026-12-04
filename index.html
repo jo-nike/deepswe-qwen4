@@ -14,18 +14,18 @@
 :root {
   color-scheme: light;
   --paper: #eef1ea; --sheet: #fbfcf8; --band: #e4eddd; --ink: #1b2420; --ink-2: #55615a; --rule: #cdd6cb; --grid: #e2e8df;
-  --accent: #3b4cc0; --pass: #0b8f7a; --fail: #e5562a; --wash: rgba(59,76,192,.08);
+  --accent: #3b4cc0; --pass: #0b8f7a; --near: #ec9060; --partial: #d65a2c; --fail: #a3301a; --wash: rgba(59,76,192,.08);
   --sans: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
 }
 @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) {
   color-scheme: dark;
   --paper: #111513; --sheet: #181d1a; --band: #1e2621; --ink: #e4eae5; --ink-2: #9aa69f; --rule: #2e3832; --grid: #252d28;
-  --accent: #8c9bff; --pass: #1fb59a; --fail: #f2703f; --wash: rgba(140,155,255,.10); } }
+  --accent: #8c9bff; --pass: #1fb59a; --near: #8a3b24; --partial: #c9562c; --fail: #ff8257; --wash: rgba(140,155,255,.10); } }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #111513; --sheet: #181d1a; --band: #1e2621; --ink: #e4eae5; --ink-2: #9aa69f; --rule: #2e3832; --grid: #252d28;
-  --accent: #8c9bff; --pass: #1fb59a; --fail: #f2703f; --wash: rgba(140,155,255,.10); }
+  --accent: #8c9bff; --pass: #1fb59a; --near: #8a3b24; --partial: #c9562c; --fail: #ff8257; --wash: rgba(140,155,255,.10); }
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.45 var(--sans); }
@@ -70,8 +70,10 @@ svg text { font-family: var(--sans); }
 .cell { position: relative; height: 46px; border: 0; padding: 0; border-radius: 2px; background: var(--band); box-shadow: inset 0 0 0 1px var(--rule); }
 @media (max-width: 900px) { .cell { height: 26px; } }
 .cell.pass { background: var(--pass); box-shadow: none; }
+.cell.near { background: var(--near); box-shadow: none; }
+.cell.partial { background: var(--partial); box-shadow: none; }
 .cell.fail { background: var(--fail); box-shadow: none; }
-.cell.err { background: repeating-linear-gradient(135deg, var(--fail) 0 3px, var(--sheet) 3px 6px); box-shadow: none; }
+.cell.ng { background: repeating-linear-gradient(135deg, var(--fail) 0 3px, var(--sheet) 3px 6px); box-shadow: none; }
 .cell.run { box-shadow: inset 0 0 0 2px var(--accent); background: var(--wash); }
 @media (prefers-reduced-motion: no-preference) { .cell.run { animation: breathe 2.4s ease-in-out infinite; } }
 @keyframes breathe { 50% { background: color-mix(in srgb, var(--accent) 30%, transparent); } }
@@ -82,7 +84,8 @@ svg text { font-family: var(--sans); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .sw { width: 12px; height: 12px; border-radius: 2px; display: inline-block; background: var(--band); box-shadow: inset 0 0 0 1px var(--rule); position: relative; }
 .sw.pass { background: var(--pass); box-shadow: none; } .sw.fail { background: var(--fail); box-shadow: none; }
-.sw.err { background: repeating-linear-gradient(135deg, var(--fail) 0 2px, var(--sheet) 2px 4px); box-shadow: none; }
+.sw.near { background: var(--near); box-shadow: none; } .sw.partial { background: var(--partial); box-shadow: none; }
+.sw.ng { background: repeating-linear-gradient(135deg, var(--fail) 0 2px, var(--sheet) 2px 4px); box-shadow: none; }
 .sw.run { box-shadow: inset 0 0 0 2px var(--accent); background: var(--wash); }
 .sw.flag::after { content: ""; position: absolute; left: 3.5px; top: 3.5px; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
 
@@ -104,7 +107,8 @@ svg text { font-family: var(--sans); }
 .res { display: inline-flex; gap: 6px; align-items: center; }
 .res i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 .res.pass i { background: var(--pass); } .res.fail i { background: var(--fail); }
-.res.err i { background: repeating-linear-gradient(135deg, var(--fail) 0 2px, var(--sheet) 2px 4px); }
+.res.near i { background: var(--near); } .res.partial i { background: var(--partial); }
+.res.ng i { background: repeating-linear-gradient(135deg, var(--fail) 0 2px, var(--sheet) 2px 4px); }
 
 /* aggregates */
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
@@ -155,6 +159,16 @@ details.more summary { cursor: pointer; font: 600 14px var(--sans); color: var(-
 .flaglist { columns: 2 300px; font: 400 14px/1.45 var(--sans); padding-left: 18px; }
 .flaglist li { break-inside: avoid; margin-bottom: 6px; }
 .flaglist small { color: var(--ink-2); display: block; }
+.tiers { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 400 14px var(--sans); color: var(--ink-2); margin-top: 12px; font-variant-numeric: tabular-nums; }
+.tiers span { display: inline-flex; align-items: center; gap: 6px; }
+.tiers b { color: var(--ink); font-weight: 600; }
+.credit { font: 400 14px/1.5 var(--sans); color: var(--ink-2); margin-top: 10px; max-width: 60ch; }
+.credit b { color: var(--ink); font-weight: 600; }
+.morebtn { border: 1px solid var(--rule); background: var(--sheet); border-radius: 4px; padding: 0 6px; font: 500 12px/18px var(--sans); color: var(--accent); margin-left: 6px; }
+tr.detail td { white-space: normal; padding-top: 0; }
+tr.detail .box { position: sticky; left: 10px; max-width: min(900px, calc(100vw - 60px)); font: 400 13px/1.5 var(--sans); padding: 4px 0 10px; }
+tr.detail ul { margin: 4px 0 0; padding-left: 18px; }
+tr.detail li { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -174,6 +188,8 @@ details.more summary { cursor: pointer; font: 600 14px var(--sans); color: var(-
         <h2 id="h-score" class="sub" style="margin:0 0 6px;font-weight:500">Pass rate</h2>
         <div class="big num" id="bigscore">&ndash;</div>
         <div class="scoreline" id="scoreline"></div>
+        <div class="tiers" id="tiers" aria-label="Results by tier"></div>
+        <div class="credit" id="credit"></div>
         <div class="note" id="scorenote" hidden></div>
       </div>
       <div class="scale" id="scale" role="img" aria-label="Pass rate with 95% confidence interval against published scores"></div>
@@ -184,7 +200,7 @@ details.more summary { cursor: pointer; font: 600 14px var(--sans); color: var(-
       <div class="strip" id="strip"></div>
       <div class="stripaxis"><span>Most leaderboard passes</span><span>Fewest</span></div>
       <div class="legend" id="striplegend">
-        <span><i class="sw pass"></i>Passed</span><span><i class="sw fail"></i>Failed</span><span><i class="sw err"></i>Errored (counts as a fail)</span><span><i class="sw run"></i>Running now</span><span><i class="sw"></i>Not run yet</span><span><i class="sw flag"></i>Flagged by Epoch AI</span>
+        <span><i class="sw pass"></i>Passed</span><span><i class="sw near"></i>Near miss</span><span><i class="sw partial"></i>Partial</span><span><i class="sw fail"></i>Failed</span><span><i class="sw ng"></i>Not graded</span><span><i class="sw run"></i>Running now</span><span><i class="sw"></i>Not run yet</span><span><i class="sw flag"></i>Flagged by Epoch AI</span>
       </div>
     </div>
   </div>
@@ -252,6 +268,16 @@ details.more summary { cursor: pointer; font: 600 14px var(--sans); color: var(-
       </ul>
       <p>The benchmark itself has known problems too. Epoch AI reviewed v1.1 and <a href="https://epoch.ai/benchmarks/deepswe/review">rates it "Flawed"</a>: at least 23 of the 113 tasks can mark correct work as a fail. That's why the score above also shows a pass rate without those tasks. Epoch stopped looking once it hit 23, so the other 90 are not cleared either. In 18 of the 23 the cause was the model editing or adding tests, which can break the grader on any task.</p>
       <p>With 113 tasks, chance alone moves a pass rate around 60% by roughly 9 points either way. The interval on the score shows that range.</p>
+      <h3>Degrees of failure</h3>
+      <p>The headline score is binary, like Qwen's 61.8 and the leaderboard: a task passes only if every new and every existing test passes. That's the only number here you can compare with them. A fail can still be close, though, so each task also gets a tier:</p>
+      <ul>
+        <li><b>Pass:</b> every new-behaviour (F2P) test and every existing (P2P) test passes.</li>
+        <li><b>Near miss:</b> not a pass, but at least 90% of the new tests pass and nothing that used to work broke.</li>
+        <li><b>Partial:</b> at least half of the new tests pass, or 90% or more with some regressions.</li>
+        <li><b>Fail:</b> fewer than half of the new tests pass.</li>
+        <li><b>Not graded:</b> the grader produced no result. It counts as a fail in the score.</li>
+      </ul>
+      <p>The "partial credit" figure is the mean share of new tests passed, over graded tasks. I don't use the grader's own "partial" number: it pools old and new tests, so a repo with thousands of existing tests lands at 0.998 even when the feature is half done.</p>
       <details class="more"><summary>The 23 tasks Epoch flagged</summary><ul class="flaglist" id="flaglist"></ul></details>
     </div>
     <div class="prose">
@@ -318,8 +344,10 @@ function ago(t) {
 const clock = (t) => new Date(t * 1000).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 const hm = (t) => new Date(t * 1000).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
 const LANG = { typescript: "TypeScript", python: "Python", go: "Go", rust: "Rust", javascript: "JavaScript" };
-const outcome = (r) => r.reward === 1 ? "pass" : (r.reward == null ? "err" : "fail");
-const OUT_LABEL = { pass: "Passed", fail: "Failed", err: "Errored" };
+const TIER_CLS = { "pass": "pass", "near miss": "near", "partial": "partial", "fail": "fail", "not graded": "ng" };
+const outcome = (r) => r.tier && TIER_CLS[r.tier] ? TIER_CLS[r.tier] : (r.reward === 1 ? "pass" : r.reward == null ? "ng" : "fail");
+const OUT_LABEL = { pass: "Passed", near: "Near miss", partial: "Partial", fail: "Failed", ng: "Not graded" };
+const TIER_ORDER = ["pass", "near", "partial", "fail", "ng"];
 
 /* tooltip */
 const tip = $("tip");
@@ -367,13 +395,20 @@ function renderScore(D) {
   const w = wilson(k, n);
   const clean = sc.filter((r) => !r.meta.epoch), kc = clean.filter((r) => r.out === "pass").length, wc = wilson(kc, clean.length);
   $("bigscore").replaceChildren(document.createTextNode(w ? (100 * w[0]).toFixed(1) + "%" : "–"), el("small", { text: n ? k + " of " + n : "" }));
-  const errs = sc.filter((r) => r.out === "err").length;
+  const errs = sc.filter((r) => r.out === "ng").length;
   const sl = $("scoreline"); sl.replaceChildren();
   if (w) {
     sl.append(el("div", {}, "95% interval ", el("b", { cls: "num", text: (100 * w[1]).toFixed(1) + " to " + (100 * w[2]).toFixed(1) }), " (Wilson)."));
     sl.append(el("div", {}, "Without Epoch's flagged tasks: ", el("b", { cls: "num", text: wc ? (100 * wc[0]).toFixed(1) + "%" : "–" }), wc ? " (" + kc + " of " + clean.length + ")" : ""));
-    if (errs) sl.append(el("div", { text: errs + " errored " + (errs === 1 ? "trial counts" : "trials count") + " as a fail." }));
+    if (errs) sl.append(el("div", { text: errs + " ungraded " + (errs === 1 ? "trial counts" : "trials count") + " as a fail." }));
   } else sl.textContent = "No finished tasks yet.";
+  const tb = $("tiers"); tb.replaceChildren();
+  if (n) for (const t of TIER_ORDER) {
+    const c = sc.filter((r) => r.out === t).length;
+    tb.append(el("span", {}, el("i", { cls: "sw " + t }), el("b", { text: String(c) }), OUT_LABEL[t].toLowerCase()));
+  }
+  const fr = sc.map((r) => r.f2p_frac).filter((v) => v != null);
+  $("credit").replaceChildren(...(fr.length ? [ "Partial credit: on average the agent passed ", el("b", { text: pct(mean(fr)) }), " of each task's new-behaviour tests (" + fr.length + " graded task" + (fr.length === 1 ? "" : "s") + "). The headline stays binary: only that is comparable with 61.8 and the leaderboard. Tiers are explained under About this run." ] : []));
   const note = $("scorenote");
   if (D.scoring) {
     const left = (D.scoring.total || 113) - n;
@@ -432,7 +467,7 @@ function renderStrip(D) {
     const show = (ev) => {
       const lb = lbt[t.id];
       const nodes = [el("div", {}, el("b", { text: t.title })), el("div", { cls: "k", text: t.id + " (" + (LANG[t.lang] || t.lang) + ")" })];
-      nodes.push(el("div", { text: r ? OUT_LABEL[r.out] + (r.f2p_total != null ? ", F2P " + r.f2p_passed + "/" + r.f2p_total + ", P2P " + r.p2p_passed + "/" + r.p2p_total : "") : run ? "Running now" : "Not run yet" }));
+      nodes.push(el("div", { text: r ? OUT_LABEL[r.out] + (r.f2p_total != null ? ", new tests " + r.f2p_passed + "/" + r.f2p_total + ", regressions " + (r.regressions ?? (r.p2p_total - r.p2p_passed)) : "") : run ? "Running now" : "Not run yet" }));
       if (lb) nodes.push(el("div", { cls: "k", text: "Leaderboard trials passing: " + lb.passed + " of " + lb.trials }));
       if (t.epoch) nodes.push(el("div", { cls: "k", text: "Epoch: " + t.epoch }));
       const rc = ev.currentTarget.getBoundingClientRect();
@@ -669,7 +704,9 @@ const COLS = [
   { k: "task", label: "Task", get: (r) => r.task, title: "Task id, links to the official task page" },
   { k: "job", label: "Job", get: (r) => r.job, title: "Which job ran it: pilot, check or the full run" },
   { k: "lang", label: "Language", get: (r) => LANG[r.meta.lang] || r.meta.lang },
-  { k: "out", label: "Result", get: (r) => r.out, title: "Pass needs every F2P and every P2P test to pass" },
+  { k: "out", label: "Tier", get: (r) => TIER_ORDER.indexOf(r.out), title: "Pass needs every F2P and every P2P test to pass. Other tiers grade how close a fail came" },
+  { k: "f2p_frac", label: "New tests", num: 1, show: (r) => r.f2p_frac == null ? "–" : (100 * r.f2p_frac).toFixed(r.f2p_frac === 1 ? 0 : 1) + "%", title: "Share of the fail-to-pass (new behaviour) tests that passed" },
+  { k: "regressions", label: "Regressions", num: 1, int: 1, get: (r) => r.regressions ?? (r.p2p_total != null ? r.p2p_total - r.p2p_passed : null), title: "Pass-to-pass tests that broke" },
   { k: "f2p", label: "F2P", get: (r) => r.f2p_total ? r.f2p_passed / r.f2p_total : null, show: (r) => r.f2p_total != null ? r.f2p_passed + "/" + r.f2p_total : "–", num: 1, title: "Fail-to-pass tests passed: the new behaviour" },
   { k: "p2p", label: "P2P", get: (r) => r.p2p_total ? r.p2p_passed / r.p2p_total : null, show: (r) => r.p2p_total != null ? nf.format(r.p2p_passed) + "/" + nf.format(r.p2p_total) : "–", num: 1, title: "Pass-to-pass tests passed: nothing else broke" },
   { k: "lb", label: "Leaderboard passes", get: (r) => { const t = LB && LB.tasks[r.task]; return t && t.trials ? t.passed / t.trials : null; }, show: (r) => { const t = LB && LB.tasks[r.task]; return t ? t.passed + "/" + t.trials : "–"; }, num: 1, title: "Leaderboard trials that passed this task, a rough difficulty measure" },
@@ -701,7 +738,7 @@ function renderFilters(D) {
   };
   group("Job", "job", [["all", "All"], ...D.jobs.map((j) => [j.name, j.name])]);
   group("Language", "lang", [["all", "All"], ...[...new Set(TASKS.tasks.map((t) => t.lang))].sort().map((l) => [l, LANG[l] || l])]);
-  group("Result", "result", [["all", "All"], ["pass", "Passed"], ["fail", "Failed"], ["err", "Errored"], ["flag", "Epoch-flagged"]]);
+  group("Tier", "result", [["all", "All"], ...TIER_ORDER.map((t) => [t, OUT_LABEL[t]]), ["flag", "Epoch-flagged"]]);
 }
 function renderTable(D) {
   const tbl = $("tbl"); tbl.replaceChildren();
@@ -725,7 +762,24 @@ function renderTable(D) {
     const tr = el("tr");
     for (const c of COLS) {
       if (c.k === "task") { tr.append(el("td", { cls: "task" }, el("a", { href: TASK_URL(r.task), text: r.task }), r.meta.epoch ? el("span", { cls: "flagmark", title: "Flagged by Epoch AI: " + r.meta.epoch, "aria-label": "Flagged by Epoch AI" }) : null, el("small", { text: r.meta.repo }))); continue; }
-      if (c.k === "out") { tr.append(el("td", {}, el("span", { cls: "res " + r.out }, el("i"), OUT_LABEL[r.out] + (r.exception ? " (" + r.exception + ")" : "")))); continue; }
+      if (c.k === "out") {
+        const td = el("td", {}, el("span", { cls: "res " + r.out }, el("i"), OUT_LABEL[r.out] + (r.exception ? " (" + r.exception + ")" : "")));
+        const ft = r.failed_tests || [];
+        if (ft.length) {
+          const b = el("button", { cls: "morebtn", type: "button", "aria-expanded": "false", text: ft.length + (ft.length >= 20 ? "+" : "") + " failing" });
+          b.addEventListener("click", () => {
+            const open = b.getAttribute("aria-expanded") === "true";
+            b.setAttribute("aria-expanded", String(!open));
+            if (open) { tr.nextElementSibling && tr.nextElementSibling.classList.contains("detail") && tr.nextElementSibling.remove(); return; }
+            const box = el("div", { cls: "box" }, el("div", { text: "Failing tests" + (ft.length >= 20 ? " (first 20)" : "") + ", ids from the public benchmark repo:" }), el("ul", {}, ...ft.map((t) => el("li", { text: t }))));
+            const d = el("tr", { cls: "detail" }, el("td", { colspan: COLS.length }, box));
+            d.style.background = getComputedStyle(tr).backgroundColor;
+            tr.after(d);
+          });
+          td.append(b);
+        }
+        tr.append(td); continue;
+      }
       const v = getv(c, r);
       const txt = c.show ? c.show(r) : v == null ? "–" : c.tok ? compact(v) : c.int ? nf.format(Math.round(v)) : typeof v === "number" ? fx(v) : String(v);
       tr.append(el("td", { cls: c.num ? "r" : null, text: txt }));
