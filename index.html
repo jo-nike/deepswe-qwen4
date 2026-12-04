@@ -162,6 +162,8 @@ details.more summary { cursor: pointer; font: 600 14px var(--sans); color: var(-
 .tiers { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 400 14px var(--sans); color: var(--ink-2); margin-top: 12px; font-variant-numeric: tabular-nums; }
 .tiers span { display: inline-flex; align-items: center; gap: 6px; }
 .tiers b { color: var(--ink); font-weight: 600; }
+.expect { margin-top: 6px; }
+.expnote { font-size: 13px; margin-top: 2px; max-width: 60ch; }
 .credit { font: 400 14px/1.5 var(--sans); color: var(--ink-2); margin-top: 10px; max-width: 60ch; }
 .credit b { color: var(--ink); font-weight: 600; }
 .morebtn { border: 1px solid var(--rule); background: var(--sheet); border-radius: 4px; padding: 0 6px; font: 500 12px/18px var(--sans); color: var(--accent); margin-left: 6px; }
@@ -420,7 +422,8 @@ function renderScore(D) {
     tb.append(el("span", {}, el("i", { cls: "sw " + t }), el("b", { text: String(c) }), OUT_LABEL[t].toLowerCase()));
   }
   const fr = sc.map((r) => r.f2p_frac).filter((v) => v != null);
-  $("credit").replaceChildren(...(fr.length ? [ "Partial credit: on average the agent passed ", el("b", { text: pct(mean(fr)) }), " of each task's new-behaviour tests (" + fr.length + " graded task" + (fr.length === 1 ? "" : "s") + "). The headline stays binary: only that is comparable with 61.8 and the leaderboard. Tiers are explained under About this run." ] : []));
+  const credit = $("credit");
+  credit.replaceChildren(...(fr.length ? [ "Partial credit: on average the agent passed ", el("b", { text: pct(mean(fr)) }), " of each task's new-behaviour tests (" + fr.length + " graded task" + (fr.length === 1 ? "" : "s") + "). The headline stays binary: only that is comparable with 61.8 and the leaderboard. Tiers are explained under About this run." ] : []));
   const note = $("scorenote");
   if (D.scoring) {
     const left = (D.scoring.total || 113) - n;
@@ -429,10 +432,23 @@ function renderScore(D) {
     note.hidden = false;
     note.textContent = n ? "Not the score yet. These " + n + " tasks are from the pilot and checks that run before the full 113. Treat the number as a smoke test." : "Waiting for the first finished task.";
   }
-  drawScale(w, wc);
+  // difficulty adjustment: what leaderboard runs score on exactly these finished tasks
+  const lbt = LB && LB.tasks || {};
+  const withLB = sc.filter((r) => lbt[r.task] && lbt[r.task].trials);
+  let exp = null;
+  if (withLB.length) {
+    exp = mean(withLB.map((r) => lbt[r.task].passed / lbt[r.task].trials));
+    const q = withLB.map((r) => (lbt[r.task].models || {})["qwen3-8-max xhigh"]).filter((m) => m && m[1]);
+    const qr = q.length === withLB.length ? mean(q.map((m) => m[0] / m[1])) : null;
+    const nn = withLB.length;
+    sl.append(el("div", { cls: "expect" }, "Leaderboard runs pass ", el("b", { cls: "num", text: pct(exp, 0) }), " of these same " + nn + " task" + (nn === 1 ? "" : "s") + " (about " + Math.round(exp * nn) + " of " + nn + "; all models and efforts, open triangle on the scale)" +
+      (qr != null ? ". qwen3.8-max xhigh passes " + pct(qr, 0) + " of them." : "."),
+      el("div", { cls: "expnote", text: "That's a difficulty check, not a comparison with 61.8: it says whether the tasks finished so far are easy or hard, so an early swing reads as luck or as a real gap. The pool mixes strong and weak models at every effort level, so it's the average leaderboard run, not a target." })));
+  }
+  drawScale(w, wc, exp);
 }
 
-function drawScale(w, wc) {
+function drawScale(w, wc, exp) {
   const box = $("scale"), W = Math.max(240, box.clientWidth || 600), narrow = W < 520, H = 176, L = 8, R = W - 8, y0 = 96;
   const x = (p) => L + (R - L) * p / 100;
   const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H });
@@ -454,6 +470,11 @@ function drawScale(w, wc) {
     svg.append(s("circle", { cx: x(100 * wc[0]), cy: y0 + 40, r: 4, fill: "var(--ink-2)", stroke: "var(--sheet)", "stroke-width": 2 }));
     const lx = Math.min(x(100 * wc[1]), W - 150);
     svg.append(s("text", { x: lx, y: y0 + 60, fill: "var(--ink-2)", "font-size": 12, text: "without Epoch's flagged tasks" }));
+  }
+  if (exp != null) { // open triangle above the axis: leaderboard average on the same tasks
+    const ex = x(100 * exp);
+    svg.append(s("path", { d: `M${ex - 6},${y0 - 18} L${ex + 6},${y0 - 18} L${ex},${y0 - 9} Z`, fill: "var(--sheet)", stroke: "var(--ink)", "stroke-width": 1.5, "stroke-linejoin": "round" },
+      s("title", { text: "Leaderboard average on the same tasks: " + (100 * exp).toFixed(0) + "%" })));
   }
   if (w) {
     svg.append(s("rect", { x: x(100 * w[1]), y: y0 - 7, width: Math.max(2, x(100 * w[2]) - x(100 * w[1])), height: 14, rx: 4, fill: "var(--accent)", opacity: .22 }));
