@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Qwen4-35B-A3B on DeepSWE v1.1, live</title>
+<title>Qwen4-35B-A3B on DeepSWE v1.1 (stopped, partial)</title>
 <meta name="description" content="A live DeepSWE v1.1 run of an abliterated, NVFP4 Qwen4-35B-A3B on one RTX 5080, against Qwen's published 61.8%.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%221%22 y=%223%22 width=%223%22 height=%2210%22 fill=%22%230b8f7a%22/%3E%3Crect x=%226%22 y=%223%22 width=%223%22 height=%2210%22 fill=%22%23e5562a%22/%3E%3Crect x=%2211%22 y=%223%22 width=%223%22 height=%2210%22 fill=%22%23e4eddd%22 stroke=%22%23cdd6cb%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,6 +51,9 @@ header.top { padding-block: 36px 8px; display: grid; gap: 14px; }
 .status b { color: var(--ink); font-weight: 600; }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--rule); margin-right: 6px; vertical-align: 1px; }
 .dot.on { background: var(--accent); box-shadow: 0 0 0 3px var(--wash); }
+.stopped { border: 1px solid var(--rule); border-left: 4px solid var(--ink); background: var(--sheet); border-radius: 6px; padding: 12px 16px; font: 400 15px/1.5 var(--sans); max-width: 76ch; }
+.stopped b { font-weight: 600; }
+.stopped code { font: 500 14px var(--sans); background: var(--band); padding: 1px 5px; border-radius: 3px; }
 .theme { margin-left: auto; border: 1px solid var(--rule); background: var(--sheet); border-radius: 6px; padding: 3px 10px; font-size: 13px; color: var(--ink-2); }
 
 /* score */
@@ -178,8 +181,9 @@ tr.detail li { overflow-wrap: anywhere; }
 
 <header class="top wrap">
   <div class="status" id="status"><span><span class="dot" id="livedot"></span><b id="livestate">Loading</b></span><span id="updated"></span><button class="theme" id="theme" type="button" aria-label="Switch colour theme">Dark</button></div>
-  <h1>Qwen4-35B-A3B on DeepSWE v1.1, live from one RTX 5080</h1>
-  <p class="lede">I'm running the DeepSWE v1.1 coding benchmark against an abliterated, NVFP4 build of Qwen4-35B-A3B on my own workstation, to see how close it gets to the <b>61.8%</b> Qwen published for the model. Each task is a real feature request in an open-source repo. Results show up here as tasks finish.</p>
+  <h1>Qwen4-35B-A3B on DeepSWE v1.1, on one RTX 5080</h1>
+  <p class="lede">I ran the DeepSWE v1.1 coding benchmark against an abliterated, NVFP4 build of Qwen4-35B-A3B on my own workstation, to see how close it gets to the <b>61.8%</b> Qwen published for the model. Each task is a real feature request in an open-source repo.</p>
+  <div class="stopped" role="note"><b>Stopped after 12 of 113 tasks on 2026-12-04.</b> These are partial results from Basalt main <code>60e7b913</code>, not a final score. The run will be redone from scratch on a tagged Basalt release.</div>
 </header>
 
 <main>
@@ -209,7 +213,7 @@ tr.detail li { overflow-wrap: anywhere; }
 </section>
 
 <section class="wrap" aria-labelledby="h-run">
-  <h2 id="h-run">Running now</h2>
+  <h2 id="h-run">Jobs</h2>
   <p class="sub" id="jobsline"></p>
   <div class="sheet scroll" style="border-top:0"><table class="ledger" id="running"></table></div>
 </section>
@@ -284,7 +288,9 @@ tr.detail li { overflow-wrap: anywhere; }
       <details class="more"><summary>The 23 tasks Epoch flagged</summary><ul class="flaglist" id="flaglist"></ul></details>
     </div>
     <div class="prose">
-      <h3>How it runs</h3>
+      <h3>Why it stopped at 12 tasks</h3>
+      <p>I stopped the run on 2026-12-04 after 12 of the 113 tasks in the full run were graded. Basalt's main branch had moved about 100 commits past the build I was testing (<code>60e7b913</code>), and I'd rather benchmark a real release (0.7.0 is the one that brings Qwen4) than a main build that changes daily. These results won't be resumed: the next attempt is a fresh run on the release build. The three tasks that were cancelled mid-run are left out.</p>
+      <h3>How it ran</h3>
       <ul>
         <li id="basalt-build"><b>Server:</b> Basalt built from an unreleased main commit, <a href="https://github.com/jesdga95/basalt/commit/60e7b91310d5b22a0517015651438d84e0ff15a0"><code>60e7b913</code></a> (committed 2026-12-04). <code>git describe</code> gives <code>v0.6.2-516-g60e7b913</code>, so it's 516 commits past v0.6.2, even though <code>--version</code> still prints 0.6.2. Qwen4 support landed in <a href="https://github.com/jesdga95/basalt/pull/1263">PR #1263</a> and needs 0.7.0, so main is the only option until 0.7.0 is tagged.</li>
         <li><b>Model pack:</b> the maintainer's <a href="https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt"><code>jesdga/Qwen4-35B-A3B-Basalt</code></a> recipe applied to the <a href="https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored">OpenUncensored/Qwen4-35B-A3B-Uncensored</a> BF16 weights: NVFP4 experts, with MTP and DFlash 2 drafters for speculative decoding.</li>
@@ -292,8 +298,8 @@ tr.detail li { overflow-wrap: anywhere; }
         <li>Each task gets an agent container and a separate grading container, each capped at 2 CPUs and 8 GB. The agent has 3 hours and a 256K context.</li>
         <li>Sampling: temperature 1.0, top_p 0.95, top_k 20, reasoning effort high.</li>
         <li>Grading applies the agent's patch in a clean container and runs held-out tests. <b>F2P</b> (fail-to-pass) tests check the new behaviour; <b>P2P</b> (pass-to-pass) tests check nothing else broke. A task passes only if every F2P and every P2P test passes.</li>
-        <li>Order: a 5-task pilot, then a concurrency check (3 of the pilot tasks again, 3 at a time), then the full 113 as the job <code>full</code>. The headline score comes from <code>full</code> alone once it starts; until then it shows the first result per task, clearly marked. The repeated pilot tasks are a second sample on the same task, useful for seeing run-to-run variance, and never feed a score.</li>
-        <li>Later, the tasks that fail get a second attempt with Claude Code as the harness, as its own job. That allows a best-of-two-harnesses score next to the single-harness one, which is how Qwen reported Flash-Next. The headline here stays the mini-swe-agent score; the best-of-two number will sit beside it, labelled, once that job has run.</li>
+        <li>Order: a 5-task pilot, then a concurrency check (3 of the pilot tasks again, 3 at a time), then the full 113 as the job <code>full</code>, which was stopped after 12 tasks. The headline score comes from <code>full</code> alone. The repeated pilot tasks are a second sample on the same task, useful for seeing run-to-run variance, and never feed a score.</li>
+        <li>The plan was to give failed tasks a second attempt with Claude Code as the harness, as its own job, for a best-of-two-harnesses score next to the single-harness one (how Qwen reported Flash-Next). That moves to the rerun on the release build.</li>
       </ul>
       <h3>Something I noticed</h3>
       <p>Qwen4's thinking is adaptive. On simple exploratory steps (listing files, reading a function) it skips thinking entirely at any reasoning effort, and the stock pack does the same, so it isn't the abliteration. Once it's into real work it thinks on roughly 60% of steps. The "steps with thinking" column tracks this per task.</p>
@@ -305,12 +311,14 @@ tr.detail li { overflow-wrap: anywhere; }
 </main>
 
 <footer class="wrap">
-  <p id="foot">The page checks for new data every 3 minutes. A publisher on my side takes a snapshot of the run about every 6 minutes and pushes it only when something changed. Aggregate numbers only: no task prompts, agent transcripts or patches are published. Task details live on the <a href="https://deepswe.datacurve.ai/">official DeepSWE site</a>.</p>
+  <p id="foot">This is the final snapshot of a stopped run; the page no longer updates. While the run was going, a publisher on my side pushed a snapshot about every 6 minutes. Aggregate numbers only: no task prompts, agent transcripts or patches are published. Task details live on the <a href="https://deepswe.datacurve.ai/">official DeepSWE site</a>.</p>
   <p>Built with help from Claude. The numbers come straight from the run. <a href="https://github.com/jo-nike/deepswe-qwen4">Source and data</a>.</p>
 </footer>
 
 <script>
 "use strict";
+// The run was stopped on purpose; the page shows its last snapshot as partial results.
+const FINAL = { date: "2026-12-04", job: "full", total: 113, commit: "60e7b913" };
 const QWEN = 61.8, REFS = [[61.8, "Qwen4-35B-A3B, Qwen's number"], [58.7, "Qwen3.8 Flash-Next"], [42.2, "Qwen3.8-27B"]];
 const TASK_URL = (id) => "https://deepswe.datacurve.ai/data/v1.1/tasks/" + encodeURIComponent(id);
 const $ = (id) => document.getElementById(id);
@@ -398,12 +406,15 @@ function derive() {
 function renderHeader(D) {
   const live = DATA.live || {};
   const busy = live.state === "generating" || (DATA.running || []).length > 0;
-  $("livedot").className = "dot" + (busy ? " on" : "");
+  $("livedot").className = "dot" + (busy && !FINAL ? " on" : "");
   const anyRunning = (DATA.jobs || []).some((j) => !j.finished);
-  $("livestate").textContent = anyRunning ? "Run in progress" : (D.results.length ? "No job running" : "Waiting for the first result");
-  $("updated").textContent = "Snapshot " + ago(DATA.generated) + " (" + clock(DATA.generated) + ")";
+  $("livestate").textContent = FINAL ? "Run stopped, partial results" : anyRunning ? "Run in progress" : (D.results.length ? "No job running" : "Waiting for the first result");
+  $("updated").textContent = snapLine();
 }
 
+function snapLine() {
+  return FINAL ? "Final snapshot, taken " + clock(DATA.generated) : "Snapshot " + ago(DATA.generated) + " (" + clock(DATA.generated) + ")";
+}
 function renderScore(D) {
   const sc = D.scored, n = sc.length, k = sc.filter((r) => r.out === "pass").length;
   const w = wilson(k, n);
@@ -427,7 +438,8 @@ function renderScore(D) {
   const note = $("scorenote");
   if (D.scoring) {
     const left = (D.scoring.total || 113) - n;
-    note.hidden = left <= 0; note.textContent = left > 0 ? "Full run in progress: " + n + " of " + D.scoring.total + " tasks finished. The interval narrows as more land." : "";
+    if (FINAL) { note.hidden = false; note.textContent = "Stopped after " + n + " of " + D.scoring.total + " tasks on " + FINAL.date + ". This is the score on those " + n + " tasks only, with an interval to match: partial results from Basalt main " + FINAL.commit + ", to be rerun on a tagged release. Not a final score."; }
+    else { note.hidden = left <= 0; note.textContent = left > 0 ? "Full run in progress: " + n + " of " + D.scoring.total + " tasks finished. The interval narrows as more land." : ""; }
   } else {
     note.hidden = false;
     note.textContent = n ? "Not the score yet. These " + n + " tasks are from the pilot and checks that run before the full 113. Treat the number as a smoke test." : "Waiting for the first finished task.";
@@ -517,13 +529,14 @@ function renderRunning(D) {
   const jl = $("jobsline"); jl.replaceChildren();
   const jobs = D.jobs.map((j) => {
     const done = (j.completed || 0) + (j.errored || 0);
-    const st = j.finished ? "finished" : (j.total ? done + " of " + j.total + " done" : "starting");
+    const graded = D.results.filter((r) => r.job === j.name).length;
+    const st = FINAL && j.name === FINAL.job ? "stopped after " + graded + " of " + j.total + " graded" : j.finished ? "finished" : (j.total ? done + " of " + j.total + " done" : "starting");
     return jobLabel(j.name) + ": " + st + (j.concurrency > 1 ? ", " + j.concurrency + " at a time" : "");
   });
-  jl.textContent = jobs.length ? "Jobs so far, in order: " + jobs.join("; ") + "." : "No jobs yet.";
+  jl.textContent = jobs.length ? (FINAL ? "Jobs, in order: " : "Jobs so far, in order: ") + jobs.join("; ") + "." : "No jobs yet.";
   const tb = $("running"); tb.replaceChildren();
   const rows = DATA.running || [];
-  if (!rows.length) { tb.append(el("caption", { cls: "empty", style: "text-align:left", text: "Nothing running at the moment." })); return; }
+  if (!rows.length) { tb.append(el("caption", { cls: "empty", style: "text-align:left", text: FINAL ? "The run was stopped on " + FINAL.date + "; nothing is running. Trials cancelled mid-run are left out of the data." : "Nothing running at the moment." })); return; }
   tb.append(el("thead", {}, el("tr", {}, ...["Job", "Task", "Phase", "Started", "Elapsed", "Steps", "With thinking", "Peak prompt", "Output tokens", "Last step"].map((h, i) => el("th", { cls: i >= 4 ? "r" : null, text: h })))));
   const body = el("tbody");
   const now = DATA.generated;
@@ -864,8 +877,10 @@ async function loadData() {
   const [t, lb] = await Promise.all([fetch("tasks.json").then((r) => r.json()), fetch("leaderboard.json").then((r) => r.ok ? r.json() : null).catch(() => null)]);
   TASKS = t; LB = lb; renderFlags();
   await loadData();
-  setInterval(loadData, 180000);
-  setInterval(() => DATA && ($("updated").textContent = "Snapshot " + ago(DATA.generated) + " (" + clock(DATA.generated) + ")"), 30000);
+  if (!FINAL) {
+    setInterval(loadData, 180000);
+    setInterval(() => DATA && ($("updated").textContent = snapLine()), 30000);
+  }
   let rz, lastW = innerWidth;
   addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(renderAll, 150); });
 })();
